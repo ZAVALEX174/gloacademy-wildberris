@@ -1,6 +1,7 @@
 const getGoods = () => {
 
   const allLinksMenu = document.querySelectorAll('.navigation-link');
+  const moreBtn = document.querySelector('.more');
 
 
   const renderGoods = (goods) => {
@@ -62,9 +63,12 @@ const getGoods = () => {
   //   На главной странице index.html есть кнопка View All (см скрин)
   // Реализовать получение данных и переход на страницу goods.html.
   //   Должен быть отрисован полный список продукции
-  const moreBtn = document.querySelector('.more');
+
   if (moreBtn) {
-    moreBtn.href = '/gloacademy-wildberris/goods.html';
+    moreBtn.addEventListener('click', (e) => {
+
+      getData();
+    })
   }
 
   if (localStorage.getItem('goods') && window.location.pathname === '/gloacademy-wildberris/goods.html') {
